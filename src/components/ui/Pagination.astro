@@ -1,0 +1,28 @@
+---
+const { page, total } = Astro.props;
+---
+
+<div class="flex justify-center gap-2 mt-10">
+  {page > 1 && (
+    <a href={`/page/${page - 1}`} class="px-4 py-2 border rounded">
+      Prev
+    </a>
+  )}
+
+  {Array.from({ length: total }).map((_, i) => (
+    <a
+      href={`/page/${i + 1}`}
+      class={`px-4 py-2 border rounded ${
+        page === i + 1 ? "bg-black text-white" : ""
+      }`}
+    >
+      {i + 1}
+    </a>
+  ))}
+
+  {page < total && (
+    <a href={`/page/${page + 1}`} class="px-4 py-2 border rounded">
+      Next
+    </a>
+  )}
+</div>

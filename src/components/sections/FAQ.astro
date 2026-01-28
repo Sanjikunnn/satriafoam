@@ -1,0 +1,20 @@
+---
+const faqs = [
+  { q: "Apakah bisa COD?", a: "Bisa, tergantung wilayah." },
+  { q: "Garansi berapa lama?", a: "Garansi resmi hingga 10 tahun." },
+  { q: "Pengiriman berapa hari?", a: "1–3 hari kerja." }
+];
+---
+
+<section id="faq" class="max-w-5xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-bold mb-8 text-center">FAQ</h2>
+
+  <div class="space-y-4">
+    {faqs.map(f => (
+      <details class="bg-white p-4 rounded-lg shadow">
+        <summary class="font-semibold cursor-pointer">{f.q}</summary>
+        <p class="mt-2 text-gray-600">{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

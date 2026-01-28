@@ -1,0 +1,14 @@
+---
+const { diskon } = Astro.props;
+---
+
+{diskon > 0 && (
+  <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+    -{diskon}%
+  </span>
+)}
+{diskon === 0 && (
+  <span class="absolute top-3 left-3 bg-gray-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+    Promo
+  </span>
+)}

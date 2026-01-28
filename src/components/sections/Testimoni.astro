@@ -1,0 +1,22 @@
+---
+const data = [
+  { nama: "Andi", text: "Kasurnya empuk banget, tidur jadi nyenyak." },
+  { nama: "Rina", text: "Harga oke, kualitas mantap." },
+  { nama: "Budi", text: "Pelayanan cepat, recommended." }
+];
+---
+
+<section id="testimoni" class="bg-gray-100 py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-10 text-center">Testimoni</h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      {data.map(t => (
+        <div class="bg-white p-6 rounded-xl shadow">
+          <p class="italic">"{t.text}"</p>
+          <p class="mt-4 font-semibold">{t.nama}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

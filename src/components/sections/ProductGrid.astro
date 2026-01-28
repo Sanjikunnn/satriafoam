@@ -1,0 +1,14 @@
+---
+import CardProduk from "../ui/CardProduk.astro";
+const { produk } = Astro.props;
+---
+
+<section id="produk" class="max-w-7xl mx-auto px-6 py-16">
+  <h2 class="text-3xl font-bold mb-8 text-center">Produk Kami</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+    {produk.map(p => (
+      <CardProduk produk={p} />
+    ))}
+  </div>
+</section>

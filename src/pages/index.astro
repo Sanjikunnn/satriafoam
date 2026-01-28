@@ -1,17 +1,60 @@
 ---
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import Hero from "../components/sections/Hero.astro";
+import ProdukGrid from "../components/sections/ProductGrid.astro";
+import Testimoni from "../components/sections/Testimoni.astro";
+import FAQ from "../components/sections/FAQ.astro";
 
+import SearchInput from "../components/ui/SearchInput.astro";
+import FilterBar from "../components/ui/FilterBar.astro";
+import FloatingWA from "../components/ui/FloatingWA.astro";
+
+import produk from "../data/produk.json";
+
+// pagination homepage
+const items = produk.slice(0, 6);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<MainLayout title="Toko Kasur">
+  <!-- SLOT FLOATING -->
+  <FloatingWA slot="floating" />
+
+  <Header />
+
+  <!-- Hero -->
+  <Hero />
+
+  <!-- Produk -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <h2 class="text-3xl font-bold mb-6 text-center">
+      Katalog Kasur
+    </h2>
+
+    <!-- Search & Filter -->
+    <SearchInput />
+    <FilterBar />
+
+    <!-- Produk Grid -->
+    <ProdukGrid produk={items} />
+
+    <!-- Pagination link -->
+    <div class="text-center mt-10">
+      <a
+        href="/page/1"
+        class="inline-block text-blue-600 font-medium hover:underline"
+      >
+        Lihat Semua Produk →
+      </a>
+    </div>
+  </section>
+
+  <Testimoni />
+  <FAQ />
+  <Footer />
+
+  <!-- FE-only JS -->
+  <script src="/scripts/filterProduk.js" is:inline></script>
+  <script src="/scripts/search.js" is:inline></script>
+</MainLayout>

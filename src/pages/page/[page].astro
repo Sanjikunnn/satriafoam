@@ -1,0 +1,45 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import CardProduk from "../../components/ui/CardProduk.astro";
+import Pagination from "../../components/ui/Pagination.astro";
+import produk from "../../data/produk.json";
+
+/**
+ * 🔥 WAJIB UNTUK DYNAMIC ROUTE
+ * ⚠️ Jangan pakai const luar di sini
+ */
+export async function getStaticPaths() {
+  const PER_PAGE = 6;
+  const totalPages = Math.ceil(produk.length / PER_PAGE);
+
+  return Array.from({ length: totalPages }).map((_, i) => ({
+    params: { page: String(i + 1) }
+  }));
+}
+
+// ===== RUNTIME PAGE =====
+const PER_PAGE = 6;
+const page = Number(Astro.params.page);
+
+const start = (page - 1) * PER_PAGE;
+const end = start + PER_PAGE;
+
+const items = produk.slice(start, end);
+const totalPages = Math.ceil(produk.length / PER_PAGE);
+---
+
+<MainLayout title={`Katalog Kasur - Page ${page}`}>
+  <main class="max-w-6xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-6">
+      Katalog Kasur – Halaman {page}
+    </h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      {items.map(p => (
+        <CardProduk produk={p} />
+      ))}
+    </div>
+
+    <Pagination page={page} total={totalPages} />
+  </main>
+</MainLayout>

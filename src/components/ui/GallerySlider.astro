@@ -1,0 +1,26 @@
+---
+const { images } = Astro.props;
+---
+
+<div class="space-y-4">
+  <img
+    id="mainImage"
+    src={images[0]}
+    loading="eager"
+    fetchpriority="high"
+    class="rounded-xl shadow w-full"
+    />
+
+
+  <div class="flex gap-3">
+    {images.map(img => (
+      <img
+        src={img}
+        loading="lazy"
+        decoding="async"
+        class="w-20 h-20 object-cover rounded-lg cursor-pointer border"
+        onclick={`document.getElementById('mainImage').src='${img}'`}
+      />
+    ))}
+  </div>
+</div>

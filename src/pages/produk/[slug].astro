@@ -1,0 +1,93 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import ButtonWA from "../../components/ui/ButtonWa.astro";
+import GallerySlider from "../../components/ui/GallerySlider.astro";
+
+import produk from "../../data/produk.json";
+
+/* ===============================
+   WAJIB UNTUK DYNAMIC SLUG
+================================ */
+export async function getStaticPaths() {
+  return produk.map((p) => ({
+    params: { slug: p.slug }
+  }));
+}
+
+/* ===============================
+   DATA PRODUK
+================================ */
+const { slug } = Astro.params;
+const item = produk.find((p) => p.slug === slug);
+
+if (!item) {
+  throw new Error("Produk tidak ditemukan");
+}
+
+/* ===============================
+   SCHEMA.ORG PRODUCT
+================================ */
+const schemaProduct = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": item.nama,
+  "image": item.galeri ?? [item.gambar],
+  "description": `Kasur ${item.nama} ukuran ${item.ukuran}`,
+  "brand": {
+    "@type": "Brand",
+    "name": "Satria Foam"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "IDR",
+    "price": item.diskon
+      ? item.harga - (item.harga * item.diskon) / 100
+      : item.harga,
+    "availability": "https://schema.org/InStock"
+  }
+};
+---
+
+<MainLayout
+  title={`${item.nama} | Toko Kasur`}
+  description={`Jual ${item.nama} ukuran ${item.ukuran} dengan harga terbaik`}
+  image={item.gambar}
+>
+  <!-- SCHEMA JSON-LD -->
+  <script type="application/ld+json">
+    {JSON.stringify(schemaProduct)}
+  </script>
+
+  <Header />
+
+  <main class="max-w-5xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-10">
+      <!-- Gallery -->
+      <GallerySlider images={item.galeri} />
+
+      <!-- Detail -->
+      <div>
+        <h1 class="text-3xl font-bold mb-4">{item.nama}</h1>
+
+        <p class="text-gray-600 mb-2">
+          Ukuran: {item.ukuran}
+        </p>
+
+        <p class="text-xl font-bold mb-6">
+          Rp {item.harga.toLocaleString("id-ID")}
+        </p>
+
+        <p class="mb-6">
+          Kasur berkualitas tinggi, nyaman dipakai, cocok untuk tidur nyenyak
+          setiap hari.
+        </p>
+
+        <ButtonWA nama={item.nama} harga={item.harga} />
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</MainLayout>

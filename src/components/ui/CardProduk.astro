@@ -1,0 +1,41 @@
+---
+import ButtonWA from "./ButtonWa.astro";
+import BadgePromo from "./BadgePromo.astro";
+const { produk } = Astro.props;
+
+const hargaDiskon = produk.diskon
+  ? produk.harga - (produk.harga * produk.diskon) / 100
+  : produk.harga;
+---
+
+<div class="relative bg-white rounded-xl shadow p-4">
+  <BadgePromo diskon={produk.diskon || 0} />
+
+  <img
+    src={produk.gambar}
+    loading="lazy"
+    decoding="async"
+    width="400"
+    height="300"
+    class="rounded-lg mb-3"
+  />
+
+  <h3 class="font-semibold">{produk.nama}</h3>
+
+  {produk.diskon ? (
+    <>
+      <p class="line-through text-sm text-gray-400">
+        Rp {produk.harga.toLocaleString("id-ID")}
+      </p>
+      <p class="font-bold text-lg text-red-600">
+        Rp {hargaDiskon.toLocaleString("id-ID")}
+      </p>
+    </>
+  ) : (
+    <p class="font-bold text-lg">
+      Rp {produk.harga.toLocaleString("id-ID")}
+    </p>
+  )}
+
+  <ButtonWA nama={produk.nama} harga={hargaDiskon} />
+</div>
